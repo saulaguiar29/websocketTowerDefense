@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monkey Pong Tower Defense</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiny5&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <h1 style="text-align: center">Monkey Pong Tower Defense</h1>
+      <canvas id="gameCanvas" width="400" height="300"></canvas>
+      <div class="game-status" v-if="gameOver">
+        <h2>
+          {{ winner === "left" ? "Left Side Wins!" : "Right Side Wins!" }}
+        </h2>
+        <button @click="restartGame" class="restart-button">Play Again</button>
+      </div>
+      <div class="mobile-controls">
+        <div class="joystick-container">
+          <div id="moveJoystickArea" class="joystick-area move-joystick">
+            <div id="moveJoystick" class="joystick"></div>
+          </div>
+          <div class="joystick-label">MOVE</div>
+        </div>
+        <div class="joystick-container">
+          <div id="aimJoystickArea" class="joystick-area aim-joystick">
+            <div id="aimJoystick" class="joystick"></div>
+          </div>
+          <div class="joystick-label">AIM</div>
+        </div>
+      </div>
+      <div class="instructions">
+        <p><strong>Controls:</strong></p>
+        <p>wasd or Arrow Keys - Move your monkey</p>
+        <p>Mouse - Aim</p>
+        <p>Space or Click - Shoot arrows</p>
+        <p>Destroy the enemy tower but protect yours!</p>
+      </div>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

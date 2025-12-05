@@ -1,0 +1,246 @@
+* {
+  font-family: "Tiny5", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #1e1e1e;
+  color: #fff;
+  text-align: center;
+}
+
+h1 {
+  margin-top: 20px;
+  font-size: 2rem;
+  color: #00bcd4;
+  text-shadow: 0 0 5px rgba(0, 188, 212, 0.7);
+}
+
+canvas {
+  display: block;
+  margin: 20px auto;
+  border: 4px solid #00bcd4;
+  background-color: #fafafa;
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.5);
+  cursor: crosshair;
+}
+
+.instructions {
+  margin: 40px auto 15px;
+  max-width: 400px;
+  background-color: rgba(0, 188, 212, 0.1);
+  border: 1px solid #00bcd4;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.instructions p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+}
+
+p {
+  font-size: 1rem;
+  margin: 0 auto;
+  max-width: 90%;
+}
+
+@media screen and (max-width: 500px) {
+  canvas {
+    width: 95%;
+    height: auto;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+}
+
+.sprite {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background-size: cover;
+}
+
+.arrow {
+  background-image: url("sprites/arrow.png");
+}
+
+.shield {
+  background-image: url("sprites/shield.png");
+}
+
+.tower {
+  background-image: url("sprites/tower.png");
+}
+
+.game-status {
+  margin: 15px auto;
+  padding: 15px;
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 2px solid #00bcd4;
+  border-radius: 10px;
+  max-width: 400px;
+}
+
+.game-status h2 {
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.restart-button {
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.restart-button:hover {
+  background-color: #00a0b7;
+}
+
+/* Mobile Controls */
+.mobile-controls {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 20px auto;
+  height: 160px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.joystick-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 45%;
+}
+
+.joystick-area {
+  width: 100px;
+  height: 100px;
+  /* background-color: rgba(0, 188, 212, 0.3);
+  border: 2px solid #00bcd4; */
+  border-radius: 50%;
+  position: relative;
+  touch-action: none;
+}
+
+.move-joystick {
+  background-color: rgba(0, 188, 212, 0.3);
+  border: 2px solid #00bcd4;
+}
+
+.aim-joystick {
+  background-color: rgba(255, 59, 59, 0.3);
+  border: 2px solid #ff3b3b;
+}
+
+.joystick {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  /* background-color: rgba(0, 188, 212, 0.8); */
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+#moveJoystick {
+  background-color: rgba(0, 188, 212, 0.8);
+}
+
+#aimJoystick {
+  background-color: rgba(255, 59, 59, 0.8);
+}
+
+.joystick-label {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.aim-line {
+  position: absolute;
+  width: 2px;
+  height: 25px;
+  background-color: rgba(255, 255, 255, 0.8);
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  pointer-events: none;
+  display: none;
+}
+
+.fire-button {
+  width: 80px;
+  height: 80px;
+  background-color: rgba(255, 0, 0, 0.7);
+  border: 3px solid rgb(255, 150, 150);
+  border-radius: 50%;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+  z-index: 20;
+}
+
+.fire-button.active {
+  background-color: rgba(255, 150, 150, 0.8);
+  transform: translateX(-50%) scale(0.95);
+}
+/* Make controls responsive */
+@media screen and (max-width: 500px) {
+  .mobile-controls {
+    height: 160px;
+  }
+
+  .instructions {
+    margin-top: 40px;
+  }
+
+  .joystick-area {
+    width: 80px;
+    height: 80px;
+  }
+
+  .joystick {
+    width: 30px;
+    height: 30px;
+  }
+
+  .joystick-label {
+    font-size: 10px;
+  }
+
+  .fire-button {
+    width: 70px;
+    height: 70px;
+    font-size: 14px;
+  }
+}
