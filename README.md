@@ -117,3 +117,5 @@ The game automatically detects mobile devices and displays touch controls:
 ## Deployment
 
 https://monkeypong.onrender.com
+
+![Monkeypong](./Monkeypong.png)
